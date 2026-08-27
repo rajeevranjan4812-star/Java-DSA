@@ -133,7 +133,20 @@
 
 
 //Que.6 Find second largest element
-
+public static int secondLargest(int[]arr){
+    int largest= Integer.MIN_VALUE;
+    int second= Integer.MIN_VALUE;
+    for(int i=0;i<arr.length;i++){
+        if(arr[i]>largest){
+            largest=second;
+            largest=arr[i];
+        }
+        else if(arr[i]>second && arr[i] !=largest){
+            second=arr[i];
+        }
+    }
+    return second;
+}
 //Que.7 Find second smallest element
 
 //Que.8 Count Even and Odd num
@@ -215,6 +228,17 @@
 //     }
 // }
 
+/*17.Check Duplicates using method*/
+public static boolean checkDuplicates(int[] arr){
+   for(int i=0; i<arr.length;i++){
+       for(int j=i+1; j<arr.length;j++){
+           if(arr[i]==arr[j]){              
+              return true;
+           }
+       }
+   }
+   return false;
+}
 
 // import java.util.*;
 
