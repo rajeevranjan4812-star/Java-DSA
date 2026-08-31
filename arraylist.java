@@ -256,3 +256,34 @@
 //         }
 //     }
 // }
+/*  Find the Second Distinct Lowest Value */
+import java.util.ArrayList;
+import java.util.Collections;
+import java.util.HashSet;
+import java.util.Scanner;
+public class arraylist{
+    public static int secondMin(int[]arr){
+        HashSet<Integer> unique= new HashSet<>();
+        for(int value: arr){
+            unique.add(value);
+        }
+        if(unique.size()<2){
+            return 0;
+        }
+        ArrayList<Integer> values= new ArrayList<>(unique);
+        Collections.sort(values);
+        return values.get(1);
+    }
+    public static void main(String[] args) {
+        Scanner sc = new Scanner (System.in);
+        int t= sc.nextInt();
+        while(t-->0){
+            int n=sc.nextInt();
+            int arr[]=new int [n];
+            for(int i=0;i<n;i++){
+                arr[i]=sc.nextInt();
+            }
+            System.out.println(secondMin(arr));
+        }
+    }
+}
